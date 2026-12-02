@@ -1,1 +1,48 @@
-test
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coming Soon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lime: #d2ff00;
+    --ink: #0c0d10;
+    --ink-2: #181a20;
+    --paper: #f4f4ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Nomor besar di belakang, seperti nomor balap */
+  .number {
+    position: fixed;
+    right: -4vw;
+    bottom: -12vw;
+    font-family: "Anton", Impact, sans-serif;
+    font-size: 62vw;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(210, 255, 0, .22);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px clamp(20px, 4vw, 48px);
