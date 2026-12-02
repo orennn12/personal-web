@@ -46,3 +46,114 @@
     justify-content: space-between;
     align-items: center;
     padding: 24px clamp(20px, 4vw, 48px);
+  }
+  .logo {
+    font-family: "Anton", Impact, sans-serif;
+    font-size: 28px;
+    letter-spacing: .02em;
+    background: var(--lime);
+    color: var(--ink);
+    padding: 2px 14px 4px;
+    border-radius: 999px;
+  }
+  .live {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--lime);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(210,255,0,.6); }
+    50% { box-shadow: 0 0 0 10px rgba(210,255,0,0); }
+  }
+
+  main {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 clamp(20px, 4vw, 48px);
+  }
+  h1 {
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(72px, 19vw, 280px);
+    line-height: .86;
+    letter-spacing: -.01em;
+  }
+  h1 span { display: block; }
+  h1 .second {
+    color: var(--lime);
+    transform: translateX(clamp(0px, 6vw, 110px));
+  }
+  .sub {
+    margin-top: clamp(20px, 3vw, 36px);
+    max-width: 34ch;
+    font-size: clamp(16px, 1.6vw, 20px);
+    line-height: 1.5;
+    color: rgba(244,244,238,.75);
+  }
+
+  /* Pita berjalan di bawah */
+  .ticker {
+    position: relative;
+    z-index: 2;
+    background: var(--lime);
+    color: var(--ink);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 14px 0;
+    transform: rotate(-1.2deg) scale(1.03);
+    margin-bottom: 28px;
+  }
+  .track {
+    display: inline-flex;
+    animation: run 22s linear infinite;
+  }
+  .track span {
+    font-family: "Anton", Impact, sans-serif;
+    font-size: clamp(22px, 3vw, 34px);
+    text-transform: uppercase;
+    padding-right: 36px;
+  }
+  @keyframes run { to { transform: translateX(-50%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track, .dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="number" aria-hidden="true">4</div>
+
+  <header>
+    <div class="logo">RS</div>
+    <div class="live"><span class="dot"></span> Segera hadir</div>
+  </header>
+
+  <main>
+    <h1>
+      <span>Coming</span>
+      <span class="second">Soon</span>
+    </h1>
+    <p class="sub">Lampu start sedang menyala. Situs baru kami hampir siap melaju.</p>
+  </main>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>Coming soon • Lights out • Coming soon • Lights out • Coming soon • Lights out • Coming soon • Lights out •</span>
+      <span>Coming soon • Lights out • Coming soon • Lights out • Coming soon • Lights out • Coming soon • Lights out •</span>
+    </div>
+  </div>
+</body>
+</html>
